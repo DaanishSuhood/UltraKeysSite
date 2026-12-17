@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- The demo on the first screen, one state at a time. make_demo.mjs opens this, calls show(i) for each and takes a
+     picture. The message window is drawn here; the list, the clipboard history and the form are pictures of the app. -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(/public/font/inter.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:#111827;font:400 20px/1.5 "Segoe UI",sans-serif;height:100vh;padding:1px;display:flex;flex-direction:column;overflow:hidden}
+.win{position:relative;flex:1;border:1px solid #c8cfdb;border-radius:10px;overflow:hidden;background:#fff;min-height:0}
+.bar{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 16px;background:#f3f5f8;border-bottom:1px solid #e3e7ee;font-size:14px;color:#566074}
+.bar svg{width:88px;height:12px;stroke:#566074;fill:none;stroke-width:1.2}
+.head{padding:0 24px}
+.head div{border-bottom:1px solid #e3e7ee;padding:7px 0;font-size:16px;color:#566074}
+.head b{font-weight:400;color:#111827;margin-left:10px}
+.text{padding:16px 24px;white-space:pre-wrap;overflow-wrap:break-word}
+mark{background:#dbe7ff;color:inherit;border-radius:3px;box-shadow:0 0 0 2px #dbe7ff}
+.text i{display:inline-block;width:2px;height:1.2em;margin-right:-2px;vertical-align:-.22em;background:#111827}
+.pop{position:absolute;display:none;border-radius:8px;box-shadow:0 0 0 1px #c8cfdb,0 14px 36px rgb(17 24 39/.22)}
+.say{order:-1;flex:none;display:flex;align-items:center;justify-content:center;gap:14px;height:72px;font:500 20px/1.25 Inter,sans-serif}
+kbd{display:inline-block;font:500 18px/1 Inter,sans-serif;padding:9px 11px;margin-right:6px;border-radius:6px;box-shadow:0 0 0 1px #c8cfdb,0 2px 0 #c8cfdb}
+kbd:last-child{margin-right:0}
+.narrow{font-size:23px}
+.narrow .head div{font-size:18px}
+.narrow .say{height:96px;font-size:23px}
+.narrow kbd{font-size:21px}
+</style>
+<body>
+<div class="win">
+  <div class="bar"><span>New message</span><svg viewBox="0 0 88 12"><path d="M1 6h10M39.500 1.500h9v9h-9zM77 1l10 10M87 1 77 11"/></svg></div>
+  <div class="head"><div>To<b>john@example.com</b></div><div>Subject<b id="subject"></b></div></div>
+  <div class="text" id="text"></div>
+  <img class="pop" id="pop">
+</div>
+<div class="say"><span id="keys"></span><span id="what"></span></div>
+<script src="typos.js"></script>
+<script src="expand.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), narrow = innerWidth < 800;
+if (narrow) document.body.className = "narrow";
+const SCALE = 1.25; // the pictures were taken at 125 %
+const NOW = new Date(2026, 11, 17, 10, 24);
+const frames = []; // {ms, subject, text, hit: [from, to], pop: [name, place], keys, what}
+let now = { subject: "Samples", text: "", hit: null, pop: null, keys: [], what: "UltraKeys turns short keys into text" };
+const add = (ms, change) => { now = { ...now, ...change }; frames.push({ ...now, ms }); };
+
+// Types as a person would; what UltraKeys replaces is decided by expand.js, like the app does.
+function type(text, says = {}) {
+  for (const ch of text) {
+    const t = now.text + ch, r = UltraExpand.expand(t, NOW);
+    add(ch === " " ? 85 : 65, { text: t, hit: now.hit });
+    if (!r) continue;
+    add(130, {});
+    const put = r.text.trimEnd();
+    add(1150, { text: t.slice(0, r.from) + r.text, hit: [r.from, r.from + put.length], keys: [r.was], what: says[r.was] || r.now });
+  }
+}
+
+add(700, {});
+type("Hi John,\n\nTeh samples left on ;date, btw. That's =12*8= boxes.", {
+  Teh: "Typo fixed", ";date": "Today’s date", btw: "by the way", "=12*8=": "Sum worked out" });
+type(" The rep");
+add(1000, { hit: null, pop: ["complete", "caret"], keys: ["Tab"], what: "Finishes the word" });
+add(900, { pop: null, text: now.text + "ort", hit: [now.text.length - 3, now.text.length + 3] });
+type(" is at ");
+add(1500, { hit: null, pop: ["clipboard", "middle"], keys: ["Ctrl", "Alt", "V"], what: "Everything you copied" });
+add(350, { keys: ["Enter"], what: "Pastes it" });
+const address = "14 Harbour Lane, Floor 2";
+add(1500, { pop: null, text: now.text + address, hit: [now.text.length, now.text.length + address.length] });
+
+add(500, { subject: "Your message", text: "", hit: null, keys: [], what: "A whole reply from one short key" });
+type(";reply");
+add(700, { text: "", keys: [";reply"], what: "A form asks for the details", pop: ["form0", "caret"] });
+for (const n of [1, 2, 3, 4]) add(n === 4 ? 500 : 110, { pop: ["form" + n, "caret"] });
+add(900, { pop: ["form5", "caret"] });
+add(350, { keys: ["Enter"], what: "The reply is written" });
+const reply = "Hi John,\n\nThanks for your message. I'll get back to you by Thursday 17 December.\n\nBest regards,\n";
+add(3000, { pop: null, text: reply, hit: [0, reply.trimEnd().length] });
+
+function show(i) {
+  const f = frames[i], text = $("text"), pop = $("pop");
+  $("subject").textContent = f.subject;
+  text.textContent = "";
+  const [a, b] = f.hit || [0, 0], caret = document.createElement("i");
+  if (b > a) {
+    text.append(f.text.slice(0, a));
+    text.appendChild(document.createElement("mark")).append(f.text.slice(a, b));
+    text.append(f.text.slice(b), caret);
+  } else text.append(f.text, caret);
+  $("keys").textContent = "";
+  for (const k of f.keys) $("keys").appendChild(document.createElement("kbd")).textContent = k;
+  $("what").textContent = f.what;
+  pop.style.display = f.pop ? "block" : "none";
+  if (!f.pop) return Promise.resolve(f.ms);
+  pop.src = "img/" + f.pop[0] + ".webp";
+  return pop.decode().then(() => {
+    const win = pop.parentElement.getBoundingClientRect(), at = caret.getBoundingClientRect();
+    const w = Math.min(pop.naturalWidth / SCALE, win.width - 24), h = w * pop.naturalHeight / pop.naturalWidth;
+    pop.style.width = w + "px";
+    const middle = f.pop[1] === "middle";
+    const x = middle ? (win.width - w) / 2 : at.left - win.left, y = middle ? win.height - h - 14 : at.bottom - win.top + 6;
+    pop.style.left = Math.round(Math.max(12, Math.min(x, win.width - w - 12))) + "px";
+    pop.style.top = Math.round(Math.max(8, Math.min(y, win.height - h - 12))) + "px";
+    return f.ms;
+  });
+}
+</script>

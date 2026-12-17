@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UltraKeys for Windows</title>
+<meta name="description" content="UltraKeys turns short keys into full text, fixes typos as you type, and replays the jobs you repeat. A tray app for Windows.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="UltraKeys for Windows">
+<meta property="og:description" content="Turns short keys into full text, fixes typos as you type, and replays the jobs you repeat.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/font/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/demo.js" defer></script>
+<script src="/download.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header>
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32">UltraKeys</a>
+  <nav aria-label="Page">
+    <a href="#forms">Forms</a>
+    <a href="#macros">Macros</a>
+    <a href="#shortcuts">Shortcuts</a>
+    <a href="#privacy">Privacy</a>
+    <a class="get" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="say">
+    <h1>Type the short version. Get the whole thing.</h1>
+    <p>UltraKeys sits in the Windows tray. It turns abbreviations into text, fixes typos as you go, and replays the jobs you do over and over.</p>
+    <p class="buttons">
+      <a class="key" data-asset="^UltraKeys-Setup-.*\.exe$" href="https://github.com/DaanishSuhood/UltraKeys/releases/latest">Download for Windows</a>
+      <a class="plain" href="#features">See what it does</a>
+    </p>
+    <p class="small release">For Windows 10 and 11, 64-bit</p>
+  </div>
+  <figure class="demo" id="demo">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="/img/demo-narrow-still.webp" width="700" height="875">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/img/demo-still.webp">
+      <source media="(max-width: 640px)" srcset="/img/demo-narrow.webp" width="700" height="875">
+      <img src="/img/demo.webp" width="1400" height="700" alt="An email being written with UltraKeys. It fixes a typo, fills in today’s date, “by the way” and a sum, finishes a word, and pastes an address from the clipboard history. Then ;reply opens a small form and writes a whole reply.">
+    </picture>
+    <button type="button" id="pause" hidden>Pause</button>
+  </figure>
+</section>
+
+<section class="band" id="features">
+  <h2>It works where you already type</h2>
+  <p class="lead">Email, browser, chat, documents: the same short keys work in all of them. Any of them can also be limited to certain programs, or kept out of some.</p>
+  <div class="typing">
+    <article>
+      <h3>Abbreviations</h3>
+      <p>A snippet can be a word, an address or a whole email. It can add today’s date, what you copied or what you selected, and leave the caret where you need it. It can also open a program, file or web page.</p>
+    </article>
+    <article>
+      <h3>Typos</h3>
+      <p>It starts with about 130 common misspellings and fixes them on whole words only. Add your own, remove the ones you don’t want, or name programs to leave alone, such as a code editor.</p>
+    </article>
+    <article>
+      <h3>Sums</h3>
+      <p>Put a sum between two equals signs and the answer replaces it. Brackets, powers and percentages work too, so <code>=200*15%=</code> becomes 30.</p>
+    </article>
+    <article class="words">
+      <div>
+        <h3>Word suggestions</h3>
+        <p>After a few letters, a small list offers the words you type often. Tab inserts one. This is off until you turn it on.</p>
+      </div>
+      <img src="/img/complete.webp" width="230" height="178" alt="The suggestion list for “rep”: report, reports, reporting, replace and replacement" loading="lazy">
+    </article>
+  </div>
+</section>
+
+<section class="band" id="forms">
+  <h2>One template, filled in each time</h2>
+  <p class="lead">Put blanks in a snippet and UltraKeys asks for them before it types. Use boxes, lists, dates, and parts you can leave out.</p>
+  <ol class="steps">
+    <li>
+      <h3>Type <kbd>;</kbd><kbd>r</kbd><kbd>e</kbd><kbd>p</kbd><kbd>l</kbd><kbd>y</kbd></h3>
+      <pre>Hi <b>{input:Name}</b>,
+
+Thanks for your <b>{choose:About=message|order|question}</b>. <b>{optional:Promise a date}</b>I'll get back to you by <b>{pickdate:Reply by=dddd d MMMM}</b>.<b>{/optional}</b>
+
+Best regards,</pre>
+    </li>
+    <li>
+      <h3>Fill in the form</h3>
+      <img src="/img/form.webp" width="486" height="375" alt="The form, with John as the name, “message” chosen, “Promise a date” ticked and a reply date of 17 December 2026" loading="lazy">
+    </li>
+    <li>
+      <h3>It’s written</h3>
+      <div class="letter">
+        <p>Hi <mark>John</mark>,</p>
+        <p>Thanks for your <mark>message</mark>. I'll get back to you by <mark>Thursday 17 December</mark>.</p>
+        <p>Best regards,</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="band" id="macros">
+  <div class="split">
+    <div>
+      <h2>Do it once, then replay it</h2>
+      <p class="lead">Press record and work as usual. UltraKeys writes down each click, key press and wait as a step you can read, change or delete.</p>
+      <ul class="facts">
+        <li><b>It checks before it clicks.</b> If the wrong window is in front, or something covers the spot, the macro stops and tells you which step it was on.</li>
+        <li><b>It doesn’t record passwords.</b> At a password box it waits for you to type it yourself.</li>
+        <li><b>Esc stops it.</b> Play a macro once, many times or until you press Esc, at the speed you recorded or faster.</li>
+      </ul>
+    </div>
+    <img class="shot" src="/img/macro.webp" width="729" height="783" alt="The macro editor: “Export the weekly report” on Ctrl+Alt+R, with eleven steps such as Run, Go to window, Click, Type and Press Ctrl+S" loading="lazy">
+  </div>
+</section>
+
+<section class="band" id="shortcuts">
+  <h2>Shortcuts from the first start</h2>
+  <p class="lead">These are set up when you install it. Change them, delete them or add as many as you like.</p>
+  <div class="split even">
+    <dl class="keys">
+      <div><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>V</kbd></dt><dd>Clipboard history</dd></div>
+      <div><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></dt><dd>Your own menu, at the mouse</dd></div>
+      <div><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>G</kbd></dt><dd>Search the web for what you selected</dd></div>
+      <div><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>T</kbd></dt><dd>Keep this window on top</dd></div>
+      <div><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></dt><dd>Open Notepad</dd></div>
+    </dl>
+    <div>
+      <h3>Or draw it with the mouse</h3>
+      <p>Hold the right button, draw, and let go. Gestures are off until you turn them on.</p>
+      <ul class="draw">
+        <li><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M64 30H18m12-12L18 30l12 12"/></svg>Back</li>
+        <li><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M16 30h46M50 18l12 12-12 12"/></svg>Forward</li>
+        <li><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M31 50V14q9-10 18 0v34m-11-10 11 11 11-11"/></svg>Refresh</li>
+        <li><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M40 8v42M28 38l12 12 12-12"/></svg>Minimise</li>
+        <li><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M40 52V10M28 22l12-12 12 12"/></svg>Maximise</li>
+        <li><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M22 8v34h38M48 30l12 12-12 12"/></svg>Close window</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="split wide-left">
+    <img class="shot" src="/img/clipboard.webp" width="776" height="527" alt="Clipboard history: two pinned texts at the top, then copied texts, an image and a set of three files, with a search box" loading="lazy">
+    <div>
+      <h2>Everything you copied, not just the last thing</h2>
+      <p class="lead">Search it, press Enter to paste, and pin the texts you use every week.</p>
+      <p>It keeps the last 50 items, or as many as you choose up to 500, including the ten most recent images and copied files. The list is forgotten when UltraKeys closes, unless you ask it to remember.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="split wide-left flip">
+    <div>
+      <h2>See which ones earn their place</h2>
+      <p class="lead">Statistics show how often you use each snippet, shortcut and macro, and roughly how many keystrokes your snippets saved.</p>
+      <p>They can also list what you never use. Your setup is backed up on each day it changes, so tidying up is safe.</p>
+    </div>
+    <figure>
+      <img class="shot" src="/img/statistics.webp" width="988" height="706" alt="The Statistics tab, listing snippets, shortcuts, typos and a macro with times used, typing saved and last used" loading="lazy">
+      <figcaption>The pictures on this page show the real app with made-up entries.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <h2>An app that sees your typing should say what it keeps</h2>
+  <p class="lead">UltraKeys has to watch the keyboard to do its job. What it keeps stays in files on your PC. On its own, it only connects to GitHub, to look for updates and download them.</p>
+  <div class="keeps">
+    <div>
+      <h3>It keeps</h3>
+      <ul>
+        <li>Your setup: snippets, shortcuts, menus, macros and pinned texts</li>
+        <li>What you typed while recording a macro, as part of that macro</li>
+        <li>How often you use each item</li>
+        <li>What you copied, until UltraKeys closes, or longer if you ask it to</li>
+        <li>If you turn on word suggestions, plain words of four letters or more that you end with a space</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It doesn’t keep</h3>
+      <ul>
+        <li>Anything typed in a password box, or where it can’t tell whether it is one</li>
+        <li>Words with digits or symbols in them, for suggestions</li>
+        <li>Copies that password managers mark as private</li>
+        <li>Copies from any program you put on the skip list</li>
+      </ul>
+    </div>
+  </div>
+  <p>You can look through the learned words, delete any of them, or turn learning off. The <a href="https://github.com/DaanishSuhood/UltraKeys">source code is on GitHub</a> if you’d like to check.</p>
+</section>
+
+<section class="band" id="download">
+  <h2>Get UltraKeys</h2>
+  <p class="lead release">For Windows 10 and 11, 64-bit</p>
+  <div class="gets">
+    <div>
+      <h3>Installer</h3>
+      <p>Installs for your account only, so it doesn’t need admin rights.</p>
+      <a class="key" data-asset="^UltraKeys-Setup-.*\.exe$" href="https://github.com/DaanishSuhood/UltraKeys/releases/latest">Download the installer</a>
+    </div>
+    <div>
+      <h3>Portable</h3>
+      <p>One file that runs without installing. It can carry its setup beside it on a USB stick.</p>
+      <a class="key white" data-asset="^UltraKeys\.exe$" href="https://github.com/DaanishSuhood/UltraKeys/releases/latest">Download the portable app</a>
+    </div>
+  </div>
+  <div class="ask">
+    <details>
+      <summary>Windows says it protected my PC. Is that normal?</summary>
+      <p>Yes. UltraKeys isn’t code-signed, so Windows may warn about a program it doesn’t know. If you downloaded it from here, choose <b>More info</b>, then <b>Run anyway</b>. To check the file first, compare it with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/DaanishSuhood/UltraKeys/releases/latest">release page</a>.</p>
+    </details>
+    <details>
+      <summary>How do I open it after installing?</summary>
+      <p>Double-click its icon in the tray, next to the clock. If it isn’t there, click the small arrow to show hidden icons. Changes in the settings take effect as soon as you make them.</p>
+    </details>
+    <details>
+      <summary>Can I keep it out of games?</summary>
+      <p>Yes. Settings &gt; General has a list of programs where UltraKeys stays out of the way completely. You can also pause it from the tray menu.</p>
+    </details>
+    <details>
+      <summary>Why does nothing happen in one of my programs?</summary>
+      <p>It may be running as administrator. Windows keeps ordinary programs from typing into those, so UltraKeys has to run as administrator too. Also check that the program isn’t on one of the skip lists in the settings.</p>
+    </details>
+    <details>
+      <summary>Where is my setup saved?</summary>
+      <p>In <code>%APPDATA%\UltraKeys</code>. Settings &gt; General can export it to a file, import it on another PC, or restore a daily backup.</p>
+    </details>
+    <details>
+      <summary>How does it update?</summary>
+      <p>It looks for a new version when it starts, and asks before installing one. Each download is checked against the release’s checksums first.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band more" aria-labelledby="more">
+  <h2 id="more">More Windows tools</h2>
+  <ul>
+    <li><a href="https://github.com/DaanishSuhood/MergeTool">MergeTool</a><p>Turns a Word template and an Excel list into emails, PDFs or printed letters.</p></li>
+    <li><a href="https://github.com/DaanishSuhood/SheetSplit">SheetSplit</a><p>Splits an Excel workbook into separate files, by tab or by number of rows.</p></li>
+    <li><a href="https://github.com/DaanishSuhood/CSVSweep">CSVSweep</a><p>Searches many CSV files at once and shows every matching row.</p></li>
+  </ul>
+  <p><a href="https://github.com/DaanishSuhood?tab=repositories">See the rest on GitHub</a></p>
+</section>
+
+</main>
+
+<footer>
+  <span>UltraKeys, built with AutoHotkey v2</span>
+  <a href="https://github.com/DaanishSuhood/UltraKeys">Source</a>
+  <a href="https://github.com/DaanishSuhood/UltraKeys/issues">Report a problem</a>
+  <a href="https://github.com/DaanishSuhood/UltraKeys/blob/main/LICENSE">Licence</a>
+</footer>
+</body>
+</html>
