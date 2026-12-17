@@ -32,6 +32,16 @@ The macro editor is sometimes captured half-drawn; `to_webp.py` stops if so, and
 The patched copy registers no hotkeys, reads no clipboard, never takes the focus and uses none of the user's own setup. Keep
 it that way: the user has UltraKeys running.
 
+## Link preview
+
+`public/og.png` (1200 × 630) is `tools/og.html` drawn by headless Edge. To remake it, run in PowerShell from the repo:
+`& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --user-data-dir="$env:TEMP\og" --allow-file-access-from-files --hide-scrollbars --window-size=1200,630 --force-device-scale-factor=1 --screenshot="$PWD\public\og.png" "file:///$PWD/tools/og.html"`.
+
+## Hosting
+
+Live at https://ultrakeys.netlify.app; Netlify deploys every push to `main`. Netlify adds a comment and its badge script
+(`/.netlify/scripts/hud`) to the page by itself, so the live HTML differs from the repo by those lines.
+
 ## Checking
 
 Run `node tools/demo/test-expand.mjs` and `node tools/check.mjs <folder>` after a change, and look at the screenshots.

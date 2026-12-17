@@ -1,6 +1,6 @@
 # UltraKeysSite
 
-The website for [UltraKeys](https://github.com/DaanishSuhood/UltraKeys), a Windows automation app: one static page. No
+The website for [UltraKeys](https://github.com/DaanishSuhood/UltraKeys), a Windows automation app, at <https://ultrakeys.netlify.app>: one static page. No
 build step, no frameworks, no analytics.
 
 *Last updated: 17 December 2026*
@@ -29,7 +29,7 @@ A new release needs no edit here. Change the text when a feature changes, and ke
 
 ## Hosting
 
-Netlify publishes `public/` with the headers in `netlify.toml`. Import the repository there and leave the build settings empty.
+Netlify publishes `public/` with the headers in `netlify.toml` on every push to `main`. There are no build settings.
 
 ## Licence
 
