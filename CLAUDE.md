@@ -5,7 +5,7 @@ Static website for UltraKeys (DaanishSuhood/UltraKeys), served from `public/`. P
 ## Decisions to keep
 
 - The site is about UltraKeys only. Its sibling tools get one small strip near the end: MergeTool, SheetSplit, CSVSweep,
-  each linked to its section on desksmith.netlify.app (DeskSmithSite).
+  each linked to its section on desksmith.netlify.app (DeskSmithSite). No link to the full list of repos: the user had it removed.
   SnagDL is left out on purpose (a downloader next to an app that watches typing costs trust).
 - The text names no competing tool and doesn't say "free" or "open source".
 - Every claim must match the app: check its README and code first. The privacy section above all. It lists what is
